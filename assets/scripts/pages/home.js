@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   init('#ityped', {
     strings,
-    startDelay: 200,
+    startDelay: 0,
     loop: true
   })
 })

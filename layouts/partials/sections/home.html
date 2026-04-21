@@ -29,7 +29,7 @@
 
 {{/* apply image processing. don't use "Fit" in svg or gif because its not supported */}}
 {{ if and $authorImage (and (ne $authorImage.MediaType.SubType "svg") ( ne $authorImage.MediaType.SubType "gif")) }}
-  {{ $authorImage = $authorImage.Fit "148x148" }}
+  {{ $authorImage = $authorImage.Fit "444x444" }}
 {{ end }}
 {{/* get file that matches the filename as specified as src="" in shortcode */}}
 {{ $src := resources.Get $backgroundImage }}
@@ -113,12 +113,12 @@
     />
     <h1 class="greeting"> {{ $author.greeting }} {{ $name }}</h1>
     {{ if $author.subtitle }}
-      <h2 class="greeting-subtitle">{{ $author.subtitle }}</h2>
+      <h5 class="greeting-subtitle">{{ $author.subtitle }}</h5>
     {{ end }}
-    <div class="typing-carousel">
+    <!-- <div class="typing-carousel">
       <span id="ityped" class="ityped"></span>
       <span class="ityped-cursor"></span>
-    </div>
+    </div> -->
     <ul id="typing-carousel-data">
       {{ if $author.summary }}
         {{ range $author.summary }}
